@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: guardrail-auditor-config
+  namespace: guardrail-auditor
+  labels:
+    app.kubernetes.io/name: guardrail-auditor
+data:
+  APP_NAME: "Guardrail Auditor"
+  APP_ENV: "production"
+  DEBUG: "false"
+  API_V1_PREFIX: "/api/v1"
+  HOST: "0.0.0.0"
+  PORT: "8000"
+  DATABASE_URL: "sqlite:///./data/guardrail.db"
+  CORS_ORIGINS: "http://localhost:8000"
+  MAX_UPLOAD_SIZE_MB: "10"
+  SCAN_SAMPLES_DIR: "./samples"
+  DEFAULT_RISK_THRESHOLD: "70"
+  WEBHOOK_ENABLED: "false"
+  LOG_LEVEL: "INFO"
+  LOG_FORMAT: "json"
+  LLM_ENABLED: "false"
+  BEDROCK_MODEL_ID: "anthropic.claude-sonnet-4-5-20250929-v1:0"
+  LLM_TEMPERATURE: "0.2"
+  LLM_MAX_TOKENS: "500"
+  RAG_TOP_K: "3"
+  AWS_DEFAULT_REGION: "us-east-1"

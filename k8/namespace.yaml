@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: guardrail-auditor
+  labels:
+    app.kubernetes.io/name: guardrail-auditor
+    app.kubernetes.io/part-of: guardrail-auditor

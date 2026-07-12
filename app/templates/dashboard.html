@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name }} — Dashboard</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>{{ app_name }}</h1>
+      <div class="subtitle">Enterprise Security Guardrail Auditor</div>
+    </div>
+    <a href="/docs" class="btn secondary">API Docs</a>
+  </header>
+
+  <main>
+    <div class="actions">
+      <button id="btn-sample-scan">Run Sample Scan</button>
+    </div>
+
+    <div class="grid">
+      <div class="card risk-gauge">
+        <h3>Latest Risk Score</h3>
+        <div id="risk-score" class="risk-score risk-pass">—</div>
+        <div id="risk-label" class="risk-label">—</div>
+      </div>
+      <div class="card">
+        <h3>Total Scans</h3>
+        <div id="total-scans" class="value">—</div>
+      </div>
+      <div class="card">
+        <h3>Avg Risk Score</h3>
+        <div id="avg-score" class="value">—</div>
+      </div>
+      <div class="card">
+        <h3>Total Findings</h3>
+        <div id="total-findings" class="value">—</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h3>Findings by Severity</h3>
+      <div class="severity-bar">
+        <span id="bar-critical" class="sev-critical"></span>
+        <span id="bar-high" class="sev-high"></span>
+        <span id="bar-medium" class="sev-medium"></span>
+        <span id="bar-low" class="sev-low"></span>
+        <span id="bar-info" class="sev-info"></span>
+      </div>
+      <div class="legend">
+        <span id="legend-critical" style="--c: var(--critical)">Critical</span>
+        <span id="legend-high">High</span>
+        <span id="legend-medium">Medium</span>
+        <span id="legend-low">Low</span>
+      </div>
+    </div>
+
+    <div class="upload-zone">
+      <p>Upload Terraform (.tf) or CloudFormation (.json, .yaml) to scan</p>
+      <input type="file" id="file-upload" accept=".tf,.tfvars,.json,.yaml,.yml,.template">
+      <br>
+      <button id="btn-upload" class="secondary" style="margin-top: 1rem;">Upload &amp; Scan</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom: 1rem;">Recent Scans</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Source</th>
+            <th>Risk Score</th>
+            <th>Findings</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="scans-body">
+          <tr><td colspan="5" class="empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

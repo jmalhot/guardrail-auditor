@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Run tests
+        run: uv run pytest -v
+        env:
+          DATABASE_URL: sqlite:///:memory:
+          SECRET_KEY: ci-test-secret-key-min-16-chars
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t guardrail-auditor:ci .
+
+      - name: Smoke test container
+        run: |
+          docker run -d --name guardrail-ci -p 8000:8000 \
+            -e SECRET_KEY=ci-test-secret-key-min-16-chars \
+            -e APP_ENV=production \
+            -e DEBUG=false \
+            guardrail-auditor:ci
+          sleep 5
+          curl -f http://localhost:8000/api/v1/health
+          curl -f http://localhost:8000/api/v1/ai/status
+          docker stop guardrail-ci

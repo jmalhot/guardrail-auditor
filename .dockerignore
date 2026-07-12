@@ -1,0 +1,25 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.git/
+.gitignore
+.env
+.env.local
+data/
+logs/
+uploads/
+*.db
+*.md
+!README.md
+2026 New Hire Challenge.docx.pdf
+tagle-assessment-results.pdf
+.idea/
+.vscode/
+.DS_Store
+k8/secret.yaml

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: guardrail-auditor-data
+  namespace: guardrail-auditor
+  labels:
+    app.kubernetes.io/name: guardrail-auditor
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard

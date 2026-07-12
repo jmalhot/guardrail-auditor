@@ -1,0 +1,37 @@
+[project]
+name = "guardrail-auditor"
+version = "1.0.0"
+description = "Enterprise Security Guardrail Auditor — API-first IaC compliance scanner"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Jatin Malhotra" }]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy>=2.0.36",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-multipart>=0.0.17",
+    "httpx>=0.28.0",
+    "jinja2>=3.1.4",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.0.1",
+    "aiosqlite>=0.20.0",
+    "langchain-aws>=0.2.0",
+    "langchain-core>=0.3.0",
+    "boto3>=1.35.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.uv]
+package = false

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name }} — Scan Detail</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="scan-title">Scan Detail</h1>
+      <div id="scan-meta" class="subtitle">Loading…</div>
+    </div>
+    <a href="/" class="btn secondary">← Dashboard</a>
+  </header>
+
+  <main>
+    <div class="card" style="margin-bottom: 2rem; text-align: center;">
+      <h3>Risk Score</h3>
+      <div id="detail-score" class="risk-score" style="font-size: 3rem;">—</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom: 1rem;">Security Findings</h3>
+      <div id="findings-list"><div class="empty">Loading…</div></div>
+    </div>
+  </main>
+
+  <script>window.SCAN_ID = {{ scan_id }};</script>
+  <script src="/static/js/scan_detail.js"></script>
+</body>
+</html>
