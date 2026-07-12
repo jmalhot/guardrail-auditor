@@ -2,14 +2,12 @@
 
 Enterprise Security Guardrail Auditor — a Python API-first service that scans Terraform and CloudFormation infrastructure code against a security baseline, flags high-risk patterns, and presents a **Risk Score** dashboard.
 
-Built for the **2026 New Hire Vibe Coding Challenge** (Project 2).
-
 ## Final Submission Checklist
 
 | Item | Status |
 |------|--------|
 | Tagle.ai Tag summary | ✅ [tagle-assessment-results.pdf](tagle-assessment-results.pdf) · [Profile](https://tagle.ai/type/pioneer/2b86446b25f0) |
-| Public GitHub repo | ⬜ Add link after push |
+| Public GitHub repo | ✅ [github.com/jmalhot/guardrail-auditor](https://github.com/jmalhot/guardrail-auditor) |
 | `prompts.md` audit log | ✅ Root + [every folder](prompts.md#folder-level-audit-logs) |
 | **Phase 3 vibe coding** | ✅ [VIBE_CODING.md](VIBE_CODING.md) |
 | Presentation deck | ✅ [PRESENTATION.md](PRESENTATION.md) |

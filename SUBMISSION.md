@@ -3,7 +3,7 @@
 | Item | Status | Location |
 |------|--------|----------|
 | Tagle.ai "Tag" output summary | ✅ Done | [tagle-assessment-results.pdf](tagle-assessment-results.pdf) · [Profile link](https://tagle.ai/type/pioneer/2b86446b25f0) |
-| Public GitHub Repository | ⬜ Pending | Push repo and add URL here |
+| Public GitHub Repository | ✅ Done | [github.com/jmalhot/guardrail-auditor](https://github.com/jmalhot/guardrail-auditor) |
 | `prompts.md` audit log | ✅ Done | Root + every folder — [prompts.md](prompts.md) |
 | **Phase 3 vibe coding** | ✅ Done | [VIBE_CODING.md](VIBE_CODING.md) — workflow, attestation, Turn 0 prompt |
 | AI-generated Presentation Deck | ✅ Done | [PRESENTATION.md](PRESENTATION.md) |
